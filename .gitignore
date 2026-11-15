@@ -1,3 +1,15 @@
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Datasets
 train_dataset_final1.csv
+production_data.csv
+
+# MLflow
+mlartifacts/
+mlflow.db
+
+# Logs
+production.log

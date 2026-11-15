@@ -2,7 +2,6 @@ import streamlit as st
 import pandas as pd
 # import joblib
 import requests
-
 # model = joblib.load("Credit_Default.pkl")
 
 st.title("Credit Card Default Prediction")
@@ -86,9 +85,16 @@ new_customer = pd.DataFrame({
 
     })
 
+LOCAL_API_URL = "http://127.0.0.1:8000/predict"
+
+RENDER_API_URL = "https://credit-default-api-hiel.onrender.com/predict"
+
+# API_URL = LOCAL_API_URL
+API_URL = RENDER_API_URL
+
 if st.button("Predict"):
     response = requests.post(
-        "https://credit-default-api-hiel.onrender.com/predict",
+        API_URL,
         json=new_customer.to_dict(orient="records")[0]
     )
 
@@ -101,26 +107,10 @@ if st.button("Predict"):
         st.error("Customer is likely to default.")
     else:
         st.success("Customer is unlikely to default.")
-# if st.button("Predict"):
-    
-#     response = requests.post("https://credit-default-api-hiel.onrender.com/predict",
-#         json=new_customer.to_dict(orient="records")[0]
-#     )
-
-#     st.write("Status code:", response.status_code)
-#     st.write("API response:", response.text)
-    # st.header(prediction)
-
-
-    # if prediction == 1:
-    #     st.error("Customer is likely to default.")
-    # else:
-    #     st.success("Customer is unlikely to default.")
-
-    # probability = model.predict_proba(new_customer)[0][1]
-    # st.write(f"Default Probability: {probability:.2%}")
 
 st.write(new_customer)
+
+"""python -m uvicorn app:app --reload"""
 
 
 
