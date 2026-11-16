@@ -2,13 +2,13 @@
 
 A machine learning project that predicts whether a customer is likely to default on their next credit card payment.
 
-The project covers the complete workflow from data preprocessing and model development to API creation, containerization, cloud deployment, and CI/CD.
+The project covers the complete workflow, from data preprocessing and model development to API creation, monitoring, containerization, cloud deployment, and CI/CD.
 
 ## Project Overview
 
-Credit card default prediction is a classification problem where the goal is to predict whether a customer will default on their next payment based on their demographic information, credit limit, previous payment history, billing amounts, and payment amounts.
+Credit card default prediction is a classification problem where the goal is to predict whether a customer will default on their next payment based on demographic information, credit limit, previous payment history, billing amounts, and payment amounts.
 
-In this project, a Decision Tree Classifier was trained and evaluated to perform the prediction.
+A Decision Tree Classifier was trained and evaluated to perform the prediction.
 
 ## Dataset
 
@@ -29,15 +29,14 @@ The dataset contains customer information and historical credit card payment dat
 
 ### Target
 
-- `next_month_default`
-  - `0` - No default
-  - `1` - Default
+`next_month_default`
+
+- `0` - No default
+- `1` - Default
 
 The `Customer_ID` column was removed before model training because it does not provide useful predictive information.
 
 ## Machine Learning Workflow
-
-The project follows these main steps:
 
 1. Data loading and inspection
 2. Data cleaning
@@ -52,9 +51,12 @@ The project follows these main steps:
 11. Model serialization using Joblib
 12. API development using FastAPI
 13. Frontend integration using Streamlit
-14. Docker containerization
-15. Cloud deployment
-16. CI/CD setup using GitHub Actions
+14. Model versioning and experiment tracking using MLflow
+15. Data drift monitoring
+16. Production logging and error handling
+17. Docker containerization
+18. Cloud deployment
+19. CI/CD setup using GitHub Actions
 
 ## Model
 
@@ -67,12 +69,14 @@ Configuration:
 - `max_depth = 4`
 - `random_state = 42`
 
-The final model achieved approximately:
+### Model Performance
 
-- **Training Accuracy:** 84.25%
-- **Testing Accuracy:** 84.28%
+| Metric | Score |
+|---|---:|
+| Training Accuracy | 84.25% |
+| Testing Accuracy | 84.28% |
 
-The model was saved using Joblib and loaded by the FastAPI backend for making predictions.
+The final model was saved using Joblib and loaded by the FastAPI backend for making predictions.
 
 ## Application Architecture
 
@@ -83,7 +87,7 @@ User
   ↓
 Streamlit Interface
   ↓
-FastAPI
+FastAPI Backend
   ↓
 Machine Learning Model
   ↓
@@ -92,46 +96,136 @@ Prediction
 Streamlit Interface
 ```
 
+## Technologies Used
 
-## Technologies Used ##
+### Programming and Data Processing
+- Python
+- Pandas
+- NumPy
 
-# Programming & Data Processing
-Python
-Pandas
-NumPy
+### Machine Learning
+- Scikit-learn
+- Joblib
+- MLflow
 
-# Machine Learning 
-Scikit-learn
-Joblib
+### API and Frontend
+- FastAPI
+- Pydantic
+- Streamlit
+- Requests
 
-# API & Frontend 
-FastAPI
-Pydantic
-Streamlit
-Requests
+### Deployment and DevOps
+- Docker
+- GitHub
+- GitHub Actions
+- Render
 
-# Deployment & DevOps
-Docker
-GitHub
-GitHub Actions
-Render
+### Monitoring
+- Pandas
+- SciPy
+- Python Logging
+
+## API Endpoints
+
+The FastAPI backend provides the following endpoints:
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | API root |
+| `/predict` | POST | Generates a customer default prediction |
+| `/health` | GET | Checks API and model health |
+
+### Live API Documentation
+
+[Credit Default API – Swagger Documentation](https://credit-default-api-hiel.onrender.com/docs)
+
+## Model Monitoring
+
+The project includes monitoring functionality to examine:
+
+- Changes in production data distributions.
+- Missing value percentages.
+- Statistical differences between reference and production data.
+- Prediction distribution changes.
+
+The Kolmogorov-Smirnov (KS) test is used to compare numerical data distributions.
+
+## Production Logging and Error Handling
+
+Python logging is implemented to record important production events, including:
+
+- Prediction requests received.
+- Predictions generated.
+- Successful request completion.
+- Prediction failures and exceptions.
+
+The application also includes backend input validation using Pydantic and a health-check endpoint.
+
+## MLflow Experiment Tracking
+
+MLflow is used for:
+
+- Tracking machine learning experiments.
+- Logging model parameters.
+- Recording training and testing metrics.
+- Managing model versions through the Model Registry.
+
+## Docker
+
+The FastAPI application is containerized using Docker.
+
+Build the Docker image:
+
+```bash
+docker build -t credit-default-api .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 10000:10000 --name credit-default-container credit-default-api
+```
+
+Access the containerized API documentation:
+
+```text
+http://localhost:10000/docs
+```
+
+## CI/CD
+
+GitHub Actions is used to automate project verification.
+
+The workflow includes:
+
+- Python environment setup.
+- Dependency installation.
+- Pytest execution.
+- Python compilation checks.
+- Docker image build verification.
+
+## Cloud Deployment
+
+The FastAPI backend is deployed on Render.
+
+Live API:
+
+https://credit-default-api-hiel.onrender.com
+
+Interactive API documentation:
+
+https://credit-default-api-hiel.onrender.com/docs
 
 ## How to Run the Project Locally
 
-Follow the steps below to run the project on your local machine.
-
 ### 1. Clone the Repository
-
-Open a terminal and clone the repository:
 
 ```bash
 git clone https://github.com/Nihallllz/Credit_Default-api.git
 cd Credit_Default-api
 ```
 
-### 2. Install the Required Dependencies
-
-Install all the Python packages required for the project:
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -139,33 +233,29 @@ pip install -r requirements.txt
 
 ### 3. Start the FastAPI Backend
 
-The FastAPI backend handles the prediction requests and communicates with the trained machine learning model.
-
-Start the backend using:
-
 ```bash
 uvicorn apiii:app --reload
 ```
 
-Once started, the API will be available at:
+The API will be available at:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
-You can also open the interactive API documentation at:
+Swagger documentation:
 
-`http://127.0.0.1:8000/docs`
+```text
+http://127.0.0.1:8000/docs
+```
 
 ### 4. Start the Streamlit Frontend
 
-Keep the FastAPI terminal running and open a **new terminal** in the same project directory.
-
-Start the Streamlit application:
+Open a new terminal in the same project directory.
 
 ```bash
 streamlit run app.py
 ```
-
-Streamlit will open the application in your web browser.
 
 ### 5. Use the Application
 
@@ -175,4 +265,12 @@ The application follows this flow:
 
 **Streamlit → FastAPI → Machine Learning Model → Prediction → Streamlit**
 
-The Streamlit frontend sends the customer data to the FastAPI backend. FastAPI passes the data to the trained Decision Tree model, which generates the prediction and sends the result back to the Streamlit application.
+The Streamlit frontend sends customer data to the FastAPI backend. FastAPI passes the data to the trained Decision Tree model, generates a prediction, and sends the result back to Streamlit.
+
+## Project Repository
+
+GitHub: https://github.com/Nihallllz/Credit_Default-api.git
+
+---
+
+**Project Status:** Production ML workflow implemented, containerized, deployed, and verified.
