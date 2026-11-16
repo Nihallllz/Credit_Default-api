@@ -110,7 +110,7 @@ if st.button("Predict"):
 
 st.write(new_customer)
 
-"""python -m uvicorn app:app --reload"""
+"""python -m streamlit run app.py"""
 
 
 
