@@ -204,17 +204,13 @@ The workflow includes:
 - Python compilation checks.
 - Docker image build verification.
 
-## Cloud Deployment
+## Live Demo
 
-The FastAPI backend is deployed on Render.
+Frontend: [Credit Card Default Prediction](https://creditdefault-api-bqoru2pnezgs3vpd5buhus.streamlit.app/)
 
-Live API:
+Backend API: [https://credit-default-api-hiel.onrender.com](https://credit-default-api-hiel.onrender.com/)
 
-https://credit-default-api-hiel.onrender.com
-
-Interactive API documentation:
-
-https://credit-default-api-hiel.onrender.com/docs
+API Documentation: [https://credit-default-api-hiel.onrender.com/docs](https://credit-default-api-hiel.onrender.com/docs)
 
 ## How to Run the Project Locally
 
