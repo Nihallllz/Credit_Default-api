@@ -110,7 +110,7 @@ if st.button("Predict"):
 
 st.write(new_customer)
 
-"""python -m streamlit run app.py"""
+# """python -m streamlit run app.py"""
 
 
 
