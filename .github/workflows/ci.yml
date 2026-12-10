@@ -29,3 +29,13 @@ jobs:
         
       - name: Check Python files
         run: python -m compileall .
+
+      - name: Check package versions
+        run: |
+          python --version
+          pip list
+
+      - name: Verify dependencies
+        run: |
+          python -c "import sklearn; print('Scikit-learn:', sklearn.__version__)"
+          pip show scikit-learn
